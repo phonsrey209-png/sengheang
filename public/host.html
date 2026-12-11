@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<title>Secure Remote Desktop — Host</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 40px auto; }
+  #sessionBox { font-size: 1.4em; padding: 16px; background: #eef; border-radius: 8px; }
+  #sessionBox b { letter-spacing: 2px; }
+  #consentModal, #activeBanner { display: none; }
+  #consentModal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    align-items: center; justify-content: center;
+  }
+  #consentModal .card { background: #fff; padding: 24px; border-radius: 10px; max-width: 360px; text-align: center; }
+  #activeBanner {
+    position: fixed; top: 0; left: 0; right: 0; background: #c0392b; color: #fff;
+    padding: 10px; text-align: center; font-weight: bold; z-index: 999;
+  }
+  #activeBanner button { margin-left: 16px; background: #fff; color: #c0392b; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+  video { width: 100%; border: 3px solid #27ae60; border-radius: 8px; margin-top: 16px; display:none; }
+</style>
+</head>
+<body>
+
+<div id="activeBanner">🔴 Someone is viewing/controlling this screen right now.
+  <button id="killSwitchBtn">Disconnect now</button>
+</div>
+
+<h1>Host — share this computer</h1>
+<p>ចុច "Start Sharing" ដើម្បីបង្កើត Session ID + OTP ថ្មី។ ប្រាប់លេខទាំងពីរទៅអ្នកដែលអ្នកទុកចិត្តតែប៉ុណ្ណោះ។</p>
+
+<button id="startBtn">Start Sharing</button>
+
+<div id="sessionBox" style="display:none">
+  Session ID: <b id="sidOut"></b><br/>
+  OTP (valid 5 min): <b id="otpOut"></b>
+</div>
+
+<video id="preview" autoplay muted></video>
+
+<div id="consentModal">
+  <div class="card">
+    <h3>Incoming connection request</h3>
+    <p id="requesterLabel"></p>
+    <p>Allow this person to view and control your screen?</p>
+    <button id="acceptBtn">Accept</button>
+    <button id="declineBtn">Decline</button>
+  </div>
+</div>
+
+<script src="host.js"></script>
+</body>
+</html>

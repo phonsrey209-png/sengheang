@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<title>Secure Remote Desktop — Client</title>
+<style>
+  body { font-family: sans-serif; max-width: 640px; margin: 40px auto; }
+  input { padding: 8px; font-size: 1em; margin-right: 8px; }
+  video { width: 100%; border: 3px solid #2980b9; border-radius: 8px; margin-top: 16px; display:none; cursor: none; }
+  #status { margin-top: 10px; color: #555; }
+</style>
+</head>
+<body>
+<h1>Client — connect to a host</h1>
+<p>Your name (shown to the host): <input id="labelInput" value="Guest" /></p>
+<p>
+  Session ID: <input id="sidInput" placeholder="e.g. 123456789" />
+  OTP: <input id="otpInput" placeholder="6-digit code" />
+  <button id="connectBtn">Connect</button>
+</p>
+<div id="status"></div>
+<video id="remoteVideo" autoplay></video>
+
+<script src="client.js"></script>
+</body>
+</html>
